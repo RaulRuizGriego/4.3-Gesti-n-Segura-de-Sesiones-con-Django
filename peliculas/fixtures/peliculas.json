@@ -1,0 +1,11 @@
+[
+  {"model": "peliculas.pelicula", "pk": 1, "fields": {"titulo": "Amores perros", "director": "Alejandro González Iñárritu", "anio": 2000, "genero": "drama"}},
+  {"model": "peliculas.pelicula", "pk": 2, "fields": {"titulo": "El laberinto del fauno", "director": "Guillermo del Toro", "anio": 2006, "genero": "fantasia"}},
+  {"model": "peliculas.pelicula", "pk": 3, "fields": {"titulo": "Roma", "director": "Alfonso Cuarón", "anio": 2018, "genero": "drama"}},
+  {"model": "peliculas.pelicula", "pk": 4, "fields": {"titulo": "Y tu mamá también", "director": "Alfonso Cuarón", "anio": 2001, "genero": "drama"}},
+  {"model": "peliculas.pelicula", "pk": 5, "fields": {"titulo": "Coco", "director": "Lee Unkrich", "anio": 2017, "genero": "animacion"}},
+  {"model": "peliculas.pelicula", "pk": 6, "fields": {"titulo": "Ocean's Eleven", "director": "Steven Soderbergh", "anio": 2001, "genero": "crimen"}},
+  {"model": "peliculas.pelicula", "pk": 7, "fields": {"titulo": "¿Quién engañó a Roger Rabbit?", "director": "Robert Zemeckis", "anio": 1988, "genero": "comedia"}},
+  {"model": "peliculas.pelicula", "pk": 8, "fields": {"titulo": "Pain & Gain", "director": "Michael Bay", "anio": 2013, "genero": "crimen"}},
+  {"model": "peliculas.pelicula", "pk": 9, "fields": {"titulo": "Volver", "director": "Pedro Almodóvar", "anio": 2006, "genero": "drama"}}
+]

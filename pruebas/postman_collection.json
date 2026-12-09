@@ -1,0 +1,228 @@
+{
+  "info": {
+    "name": "Videoclub - pruebas de seguridad",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1 Entrada valida",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://127.0.0.1:8000/catalogo/?titulo=Roma",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "port": "8000",
+          "path": [
+            "catalogo",
+            ""
+          ],
+          "query": [
+            {
+              "key": "titulo",
+              "value": "Roma"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "2a Invalida - vacio",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://127.0.0.1:8000/catalogo/?titulo=",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "port": "8000",
+          "path": [
+            "catalogo",
+            ""
+          ],
+          "query": [
+            {
+              "key": "titulo",
+              "value": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "2b Invalida - 81 caracteres",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://127.0.0.1:8000/catalogo/?titulo=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "port": "8000",
+          "path": [
+            "catalogo",
+            ""
+          ],
+          "query": [
+            {
+              "key": "titulo",
+              "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "2c Invalida - caracter prohibido",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://127.0.0.1:8000/catalogo/?titulo=roma%3D1",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "port": "8000",
+          "path": [
+            "catalogo",
+            ""
+          ],
+          "query": [
+            {
+              "key": "titulo",
+              "value": "roma=1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "2d Invalida - anio no numerico",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://127.0.0.1:8000/catalogo/?titulo=Roma&desde=abc",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "port": "8000",
+          "path": [
+            "catalogo",
+            ""
+          ],
+          "query": [
+            {
+              "key": "titulo",
+              "value": "Roma"
+            },
+            {
+              "key": "desde",
+              "value": "abc"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "3 Con coincidencias",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://127.0.0.1:8000/catalogo/?titulo=Ocean%27s",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "port": "8000",
+          "path": [
+            "catalogo",
+            ""
+          ],
+          "query": [
+            {
+              "key": "titulo",
+              "value": "Ocean's"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "4 Sin coincidencias",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://127.0.0.1:8000/catalogo/?titulo=Harry%20Potter",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "port": "8000",
+          "path": [
+            "catalogo",
+            ""
+          ],
+          "query": [
+            {
+              "key": "titulo",
+              "value": "Harry Potter"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5 Escapado - ampersand",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://127.0.0.1:8000/catalogo/?titulo=Tom%20%26%20Jerry",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "port": "8000",
+          "path": [
+            "catalogo",
+            ""
+          ],
+          "query": [
+            {
+              "key": "titulo",
+              "value": "Tom & Jerry"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "6 SQL con comillas y punto y coma",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://127.0.0.1:8000/catalogo/?titulo=%27%3B%20DROP%20TABLE%20peliculas_pelicula%3B%20--",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "port": "8000",
+          "path": [
+            "catalogo",
+            ""
+          ],
+          "query": [
+            {
+              "key": "titulo",
+              "value": "'; DROP TABLE peliculas_pelicula; --"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

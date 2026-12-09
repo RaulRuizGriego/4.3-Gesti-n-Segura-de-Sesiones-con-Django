@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Área protegida · Videoclub</title>
+  <style>
+    body{font-family:Arial,sans-serif;background:#f2f4f8;margin:0;color:#202938}
+    main{max-width:650px;margin:7vh auto;background:white;padding:32px;border-radius:14px;box-shadow:0 8px 28px #17203318}
+    .user{font-size:25px;font-weight:bold;color:#174f89}button{padding:11px 17px;background:#9d2734;color:white;border:0;border-radius:7px;font-size:15px;cursor:pointer}
+    a{color:#174f89}.note{background:#eef4fb;padding:14px;border-radius:8px;line-height:1.5}
+  </style>
+</head>
+<body>
+<main>
+  <h1>Área protegida</h1>
+  <p>Sesión autenticada como:</p>
+  <p class="user" id="usuario-activo">{{ request.user.username }}</p>
+  <div class="note">
+    Esta página utiliza <code>@login_required</code>. Si no existe una sesión autenticada,
+    Django redirige a la pantalla de inicio de sesión. El plazo de sesión configurado es
+    de <strong>{{ duracion_sesion }} segundos (3 minutos)</strong> desde la última petición,
+    porque la opción <code>SESSION_SAVE_EVERY_REQUEST</code> está activada.
+  </div>
+  <p><a href="{% url 'buscar' %}">Ir al catálogo público</a></p>
+  <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Cerrar sesión</button>
+  </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Videoclub · Catálogo de películas</title>
+  <link rel="stylesheet" href="{% static 'peliculas/estilos.css' %}">
+</head>
+<body>
+  <header class="cabecera">
+    <h1>Videoclub</h1>
+    <p>Busca una película por su título y filtra por género o año de estreno.</p>
+  </header>
+
+  <main class="contenido">
+    <section class="panel-busqueda" aria-labelledby="t-buscar">
+      <h2 id="t-buscar">Buscar en el catálogo</h2>
+
+      <form method="get" action="{% url 'buscar' %}" novalidate>
+        <div class="campo">
+          <label for="{{ form.titulo.id_for_label }}">{{ form.titulo.label }}</label>
+          {{ form.titulo }}
+          {% for error in form.titulo.errors %}<p class="error" role="alert">{{ error }}</p>{% endfor %}
+        </div>
+
+        <div class="fila">
+          <div class="campo">
+            <label for="{{ form.genero.id_for_label }}">{{ form.genero.label }}</label>
+            {{ form.genero }}
+            {% for error in form.genero.errors %}<p class="error" role="alert">{{ error }}</p>{% endfor %}
+          </div>
+          <div class="campo">
+            <label for="{{ form.desde.id_for_label }}">{{ form.desde.label }}</label>
+            {{ form.desde }}
+            {% for error in form.desde.errors %}<p class="error" role="alert">{{ error }}</p>{% endfor %}
+          </div>
+        </div>
+
+        <button type="submit">Buscar película</button>
+      </form>
+
+      {% comment %}
+        MEDIDA 3 · ESCAPADO EN HTML
+        {{ variable }} convierte < > & " ' en entidades (&lt; &gt; &amp; ...), así el
+        navegador los muestra como TEXTO. Esta plantilla no usa |safe, mark_safe ni
+        autoescape off en ningún punto.
+      {% endcomment %}
+      {% if texto_recibido %}
+        <div class="eco">
+          <p class="eco-etiqueta">Texto que recibió el servidor</p>
+          <p class="eco-valor" id="texto-recibido">{{ texto_recibido }}</p>
+        </div>
+      {% endif %}
+    </section>
+
+    <section class="panel-resultados" aria-live="polite">
+      {% if resultados is None %}
+        <p class="vacio">Escribe un título y pulsa <strong>Buscar película</strong>. Prueba con «Roma», «Ocean's» o «Pain &amp; Gain».</p>
+      {% else %}
+        <h2 id="titulo-resultados">Resultados para «{{ titulo_buscado }}»</h2>
+        {% if resultados %}
+          <p class="conteo">{{ resultados|length }} película{{ resultados|length|pluralize }} encontrada{{ resultados|length|pluralize }}</p>
+          <ul class="cinta">
+            {% for p in resultados %}
+              <li class="fotograma">
+                <span class="anio">{{ p.anio }}</span>
+                <div class="datos">
+                  <h3>{{ p.titulo }}</h3>
+                  <p>Dirigida por {{ p.director }}</p>
+                </div>
+                <span class="genero">{{ p.get_genero_display }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="vacio" id="sin-resultados">Ninguna película coincide con esa búsqueda. Prueba con otra palabra del título o quita los filtros.</p>
+        {% endif %}
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

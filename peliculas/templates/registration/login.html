@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión · Videoclub</title>
+  <style>
+    body{font-family:Arial,sans-serif;background:#f2f4f8;margin:0;color:#202938}
+    main{max-width:440px;margin:7vh auto;background:white;padding:30px;border-radius:14px;box-shadow:0 8px 28px #17203318}
+    h1{margin-top:0}label{display:block;margin:18px 0 6px;font-weight:bold}
+    input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #aab3c2;border-radius:7px;font-size:16px}
+    button{margin-top:22px;width:100%;padding:12px;border:0;border-radius:7px;background:#173e6e;color:white;font-size:16px;cursor:pointer}
+    .error{color:#a21d2d}.muted{color:#637083;font-size:14px}a{color:#174f89}
+  </style>
+</head>
+<body>
+<main>
+  <h1>Iniciar sesión</h1>
+  <p class="muted">Ingresa con una de las dos cuentas de prueba.</p>
+  {% if form.non_field_errors %}<div class="error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <label for="id_username">Usuario</label>
+    {{ form.username }}
+    {% for error in form.username.errors %}<p class="error">{{ error }}</p>{% endfor %}
+    <label for="id_password">Contraseña</label>
+    {{ form.password }}
+    {% for error in form.password.errors %}<p class="error">{{ error }}</p>{% endfor %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit">Entrar</button>
+  </form>
+  <p class="muted"><a href="{% url 'buscar' %}">Volver al catálogo público</a></p>
+</main>
+</body>
+</html>

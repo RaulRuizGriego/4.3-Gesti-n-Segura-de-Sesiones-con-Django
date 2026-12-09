@@ -1,0 +1,145 @@
+:root {
+  --fondo: #0f1b2d;
+  --superficie: #172840;
+  --superficie-2: #1e3454;
+  --texto: #e9eef6;
+  --apagado: #9fb0c7;
+  --acento: #ff5c6c;
+  --acento-texto: #1a0a0d;
+  --eco: #7fe3d0;
+  --linea: #2c4468;
+  --serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 1rem/1.55 var(--sans);
+}
+
+.cabecera, .contenido { max-width: 62rem; margin-inline: auto; padding-inline: 1.25rem; }
+.cabecera { padding-block: 2.5rem 1.5rem; }
+.cabecera h1 {
+  margin: 0;
+  font: italic 700 clamp(2.6rem, 8vw, 4.5rem)/1 var(--serif);
+  letter-spacing: -.02em;
+}
+.cabecera p { margin: .6rem 0 0; color: var(--apagado); max-width: 36rem; }
+
+.contenido {
+  display: grid;
+  gap: 2rem;
+  padding-bottom: 3rem;
+  grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+  align-items: start;
+}
+@media (max-width: 780px) { .contenido { grid-template-columns: 1fr; } }
+
+h2 { margin: 0 0 1rem; font: 600 1.25rem/1.3 var(--serif); }
+
+/* ---------- Formulario ---------- */
+.panel-busqueda {
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: .5rem;
+  padding: 1.5rem;
+}
+.campo { margin-bottom: 1rem; }
+.fila { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+label { display: block; margin-bottom: .3rem; font-size: .9rem; color: var(--apagado); }
+input, select {
+  width: 100%;
+  padding: .6rem .7rem;
+  font: inherit;
+  color: var(--texto);
+  background: var(--fondo);
+  border: 1px solid var(--linea);
+  border-radius: .3rem;
+}
+input:focus-visible, select:focus-visible, button:focus-visible {
+  outline: 3px solid var(--eco);
+  outline-offset: 2px;
+}
+button {
+  width: 100%;
+  padding: .75rem 1rem;
+  font: 600 1rem var(--sans);
+  color: var(--acento-texto);
+  background: var(--acento);
+  border: 0;
+  border-radius: .3rem;
+  cursor: pointer;
+}
+button:hover { filter: brightness(1.08); }
+
+.error {
+  margin: .4rem 0 0;
+  padding: .35rem .6rem;
+  font-size: .9rem;
+  color: #ffd3d8;
+  background: rgba(255, 92, 108, .12);
+  border-left: 3px solid var(--acento);
+}
+
+/* ---------- Texto recibido (demostración del escapado) ---------- */
+.eco { margin-top: 1.5rem; padding-top: 1.1rem; border-top: 1px dashed var(--linea); }
+.eco-etiqueta { margin: 0 0 .4rem; font-size: .85rem; color: var(--apagado); }
+.eco-valor {
+  margin: 0;
+  padding: .55rem .7rem;
+  font: .95rem/1.4 var(--mono);
+  color: var(--eco);
+  background: var(--fondo);
+  border-radius: .3rem;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Resultados como cinta de película ---------- */
+.conteo { margin: -.5rem 0 1rem; color: var(--apagado); font-size: .9rem; }
+.vacio { margin: 0; padding: 1.25rem; color: var(--apagado); border: 1px dashed var(--linea); border-radius: .5rem; }
+
+.cinta { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+
+.fotograma {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.35rem 1.1rem;
+  background: var(--superficie-2);
+  border-radius: .25rem;
+}
+/* perforaciones de la cinta, arriba y abajo */
+.fotograma::before, .fotograma::after {
+  content: "";
+  position: absolute;
+  left: .5rem; right: .5rem;
+  height: .45rem;
+  background: repeating-linear-gradient(90deg, var(--fondo) 0 .7rem, transparent .7rem 1.2rem);
+  border-radius: 2px;
+  opacity: .9;
+}
+.fotograma::before { top: .35rem; }
+.fotograma::after { bottom: .35rem; }
+
+.anio { font: italic 700 1.7rem/1 var(--serif); color: var(--acento); min-width: 3.4rem; }
+.datos h3 { margin: 0; font: 600 1.1rem/1.3 var(--serif); }
+.datos p { margin: .15rem 0 0; font-size: .9rem; color: var(--apagado); }
+.genero {
+  padding: .2rem .65rem;
+  font-size: .85rem;
+  color: var(--texto);
+  border: 1px solid var(--apagado);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .fotograma { grid-template-columns: 1fr; gap: .4rem; }
+  .genero { justify-self: start; }
+}
